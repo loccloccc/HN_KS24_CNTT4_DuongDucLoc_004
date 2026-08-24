@@ -1,0 +1,33 @@
+spring:
+    ai:
+        ollama:
+            base-url: http://localhost:11434
+            chat:
+                options:
+                    model: qwen2.5:3b
+                    temperature: 0.3
+            embedding:
+                options:
+                    model: nomic-embed-text
+        vectorstore:
+            pgvector:
+                dimensions: 1536
+                distance-type: COSINE_DISTANCE
+                index-type: HNSW
+                initialize-schema: true
+    application:
+        name: Hackathon_De04
+    datasource:
+        password: ${database.password}
+        url: jdbc:postgresql://${database.host}:5432/postgres
+        username: ${database.username}
+    jpa:
+        hibernate:
+            ddl-auto: update
+        properties:
+            hibernate:
+                dialect: org.hibernate.dialect.PostgreSQLDialect
+                format_sql: true
+                show_sql: true
+    profiles:
+        active: dev

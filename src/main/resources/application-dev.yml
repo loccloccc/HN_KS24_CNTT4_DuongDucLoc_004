@@ -1,0 +1,4 @@
+database:
+    host: aws-0-ap-northeast-2.pooler.supabase.com
+    password: duongloc2505
+    username: postgres.uakmdghusdiurzpmrshl
